@@ -1,15 +1,13 @@
 class Solution:
-    def numRescueBoats(self, people: List[int], limit: int) -> int:
+    def numRescueBoats(self, people: list[int], limit: int) -> int:
         people.sort()
-        left,right=0,len(people)-1
         boats=0
-
-        while left<=right:
-            remaining=limit-people[right]
-            right-=1
+        l,r=0,len(people)-1
+        while l<=r:
+            comp=limit-people[r]
             boats+=1
-
-            if left<=right and remaining>=people[left]:
-                left+=1
-
+            r-=1
+            if l<=r and comp>=people[l]:
+                l+=1
+        
         return boats
