@@ -1,23 +1,17 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        open_stk=[]
-        close_2_open={
+        brackets={
             ')':'(',
-            ']':'[',
-            '}':'{'
-        }
+            '}':'{',
+            ']':'['}
+        stk=[]
         for char in s:
-            if char in close_2_open:
-                if open_stk and open_stk[-1]==close_2_open[char]:
-                    open_stk.pop()
-                else:
+            if char in '({[':
+                stk.append(char)
+            elif char in ')}]':
+                if not stk or stk[-1]!=brackets[char]:
                     return False
-            else:
-                open_stk.append(char)
+                else:
+                    stk.pop()
 
-        if not open_stk:
-            return True
-        else:
-            return False
-                
-        
+        return not stk
