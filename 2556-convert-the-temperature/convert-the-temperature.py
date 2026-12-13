@@ -1,6 +1,3 @@
 class Solution:
-    def convertTemperature(self, celsius: float) -> List[float]:
-        fahrenheit = celsius * 1.80 + 32.0
-        kelvin = celsius + 273.15
-
-        return kelvin , fahrenheit
+    def convertTemperature(self, celsius: float) -> list[float]:
+        return [celsius+273.15, celsius*1.8+32]
