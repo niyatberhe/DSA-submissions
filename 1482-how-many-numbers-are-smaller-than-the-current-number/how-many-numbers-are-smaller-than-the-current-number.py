@@ -1,8 +1,12 @@
 class Solution:
-    def smallerNumbersThanCurrent(self, nums: List[int]) -> List[int]:
-        sorted_nums=sorted(nums)
+    def smallerNumbersThanCurrent(self, nums: list[int]) -> list[int]:
         res=[]
-        for i in nums:
-            res.append(sorted_nums.index(i))
-        
+        i=0
+        while i<len(nums):
+            count=0
+            for j,num in enumerate(nums):
+                if nums[i]>num and i!=j:
+                    count+=1
+            res.append(count)
+            i+=1
         return res
