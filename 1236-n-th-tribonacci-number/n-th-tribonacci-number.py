@@ -1,10 +1,10 @@
 class Solution:
     def tribonacci(self, n: int) -> int:
-        base={
+        memo={
             0:0,
             1:1,
             2:1
         }
         for i in range(3,n+1):
-            base[i]=base[i-3]+base[i-2]+base[i-1]
-        return base[n]
+            memo[i]=memo[i-3]+memo[i-2]+memo[i-1]
+        return memo[n]
