@@ -1,5 +1,3 @@
-class KeyNotFoundError(Exception):
-    pass
 class MyHashSet:
 
     def __init__(self):
